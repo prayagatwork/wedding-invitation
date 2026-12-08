@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b2a2b">
+<title>Yukta &amp; Devanshu – Wedding Invitation</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Hind+Vadodara:wght@400;500;600&family=Hind:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#fbefd2;--soft:#d7cdb3;--gold:#e8a317;--rose:#f07a96;--teal:#0b2a2b;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-snap-type:y proximity;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:#050e0f;color:var(--ink);font:400 1.05rem/1.6 "Hind Vadodara",system-ui,sans-serif;touch-action:manipulation}
+body.locked{overflow:hidden;height:100%}
+.app{max-width:480px;margin:0 auto;background:var(--teal);position:relative;overflow-x:hidden}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:400;margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+button{font-family:inherit}
+.scene{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:5.5rem 1.4rem 4rem;scroll-snap-align:start;position:relative;z-index:1}
+.scene>*{opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s}
+.scene.on>*{opacity:1;transform:none}
+.scene.on>*:nth-child(2){transition-delay:.12s}.scene.on>*:nth-child(3){transition-delay:.24s}.scene.on>*:nth-child(4){transition-delay:.36s}.scene.on>*:nth-child(5){transition-delay:.48s}
+.sh{color:var(--gold);margin:0 0 1rem;font-size:1.05rem}
+.btn{font:600 1.05rem "Hind Vadodara",sans-serif;text-decoration:none;cursor:pointer;border-radius:999px;padding:.9rem 1.5rem;min-height:48px;border:2px solid var(--ink);background:transparent;color:var(--ink);display:inline-flex;align-items:center;justify-content:center}
+.btn.main{background:var(--rose);border-color:var(--rose);color:#2a0612}
+.btns{display:flex;flex-direction:column;gap:.7rem;width:100%;max-width:340px}
+
+/* gate */
+#gate{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.door{position:absolute;top:0;bottom:0;width:50%;background:radial-gradient(circle at 100% 50%,transparent 0 22%,rgba(232,163,23,.4) 22.5% 24%,transparent 24.5% 40%,rgba(232,163,23,.25) 40.5% 42%,transparent 42.5%),radial-gradient(circle,rgba(232,163,23,.2) 0 2px,transparent 3px) 0 0/30px 30px,#0f3a3b;transition:transform 1.6s cubic-bezier(.7,0,.2,1)}
+.door.l{left:0;border-right:3px solid var(--gold)}.door.r{right:0;border-left:3px solid var(--gold);transform:scaleX(-1)}
+#gate.open .door.l{transform:translateX(-101%)}#gate.open .door.r{transform:scaleX(-1) translateX(-101%)}
+.core{position:relative;text-align:center;padding:1.5rem;transition:opacity .5s}
+#gate.open .core{opacity:0;pointer-events:none}
+.core h1{font-size:clamp(2.6rem,13vw,4rem);line-height:1;font-style:italic}
+.core p{margin:.9rem 0 2rem;opacity:.85}
+#openBtn{font:600 1.1rem "Hind Vadodara",sans-serif;background:var(--gold);color:#2b1c00;border:0;border-radius:999px;padding:1rem 2.4rem;animation:pulse 2.2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 20px rgba(232,163,23,0)}0%{box-shadow:0 0 0 0 rgba(232,163,23,.6)}}
+
+/* hero */
+.hero{background:radial-gradient(ellipse at 50% 0%,rgba(232,163,23,.3),transparent 60%),var(--teal);overflow:hidden}
+.hero::before{content:"";position:absolute;width:150vmax;height:150vmax;left:50%;top:50%;margin:-75vmax 0 0 -75vmax;background:repeating-conic-gradient(rgba(232,163,23,.14) 0 5deg,transparent 5deg 15deg);-webkit-mask:radial-gradient(circle,#000 0 10%,transparent 36%);mask:radial-gradient(circle,#000 0 10%,transparent 36%);animation:spin 140s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hero h1{font-size:clamp(3.6rem,19vw,5.6rem);line-height:.95;font-style:italic;letter-spacing:-.02em}
+.hero .amp{display:block;font-size:1.7rem;font-style:normal;color:var(--gold);margin:.4rem 0}
+.hero .date{font:italic 1.35rem Fraunces,serif;color:var(--gold);margin-top:1.6rem}
+.cue{margin-top:2.2rem;font-size:.95rem;opacity:.8;animation:bob 1.8s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(8px)}}
+body.opened .hero h1{animation:nm 2.4s cubic-bezier(.2,.7,.2,1) both}
+@keyframes nm{from{opacity:0;letter-spacing:.18em;filter:blur(10px)}}
+
+.om{display:block;margin:0 auto .3rem;background:none;border:0;padding:0;cursor:pointer;font:600 4.6rem/1.1 Hind,serif;color:var(--gold);text-shadow:0 0 28px rgba(232,163,23,.8);animation:glow 3s ease-in-out infinite}
+@keyframes glow{50%{text-shadow:0 0 54px #ffc850;transform:scale(1.07)}}
+.shloka{font:500 1.05rem/1.7 Hind,sans-serif;color:var(--soft);margin:0 0 1.2rem;max-width:30ch}
+@media(prefers-reduced-motion:reduce){.om{animation:none}}
+.fam{width:100%;display:grid;gap:1.6rem;margin-top:1rem}
+.fam div{border-top:3px solid var(--gold);padding-top:.9rem}.fam div+div{border-color:var(--rose)}
+.fam h3{font-size:1.9rem;font-style:italic}.fam p{margin:.3rem 0 0;color:var(--soft)}.fam b{color:var(--ink)}
+h2{font-size:clamp(1.9rem,8vw,2.5rem);line-height:1.15;margin-bottom:1.2rem}
+
+/* story */
+#story{position:relative;background:#c9552b;transition:background-color 1.6s}
+.sky{position:sticky;top:0;height:0;z-index:0;pointer-events:none}
+#orb{position:absolute;top:9vh;left:50%;width:84px;height:84px;margin-left:-42px;border-radius:50%;background:#ffd36b;box-shadow:0 0 70px 24px rgba(255,211,107,.55);transition:all 1.6s ease}
+.stars{position:absolute;left:0;right:0;top:0;height:100svh;opacity:0;transition:opacity 1.6s;background:radial-gradient(2px 2px at 12% 22%,#fff,transparent),radial-gradient(2px 2px at 78% 12%,#fff,transparent),radial-gradient(1.5px 1.5px at 30% 60%,#fff,transparent),radial-gradient(2px 2px at 90% 48%,#fff,transparent),radial-gradient(1.5px 1.5px at 55% 35%,#fff,transparent),radial-gradient(1.5px 1.5px at 8% 80%,#fff,transparent),radial-gradient(2px 2px at 66% 72%,#fff,transparent)}
+#story.night .stars{opacity:.9}
+.time{font:italic 600 clamp(3.2rem,16vw,4.6rem)/1 Fraunces,serif;margin-bottom:.3rem;text-shadow:0 2px 20px rgba(0,0,0,.25)}
+.scene p.d{max-width:30ch;margin:.4rem auto 1.4rem}
+.stage{position:relative;width:100%;max-width:340px;display:flex;flex-direction:column;align-items:center;gap:.8rem;user-select:none;-webkit-user-select:none}
+.big{width:8.5rem;height:8.5rem;border-radius:50%;border:3px solid var(--gold);background:rgba(0,0,0,.25);color:var(--ink);font-size:3.6rem;display:grid;place-items:center;cursor:pointer}
+.big:active{transform:scale(.92)}
+.hint{font-size:.95rem;color:var(--ink);opacity:.9;min-height:3em}
+.road{position:relative;width:100%;height:3rem;border-bottom:2px dashed rgba(251,239,210,.5);overflow:hidden}
+.horse{position:absolute;left:-3.5rem;bottom:0;font-size:2.4rem;transform:scaleX(-1)}
+.horse.go{animation:run 1.8s linear forwards}
+@keyframes run{to{left:105%}}
+.plate{position:relative;width:15rem;height:15rem;border-radius:50%;border:4px solid var(--gold);background:radial-gradient(circle,#fbefd2 0 30%,#e9d7a6 31% 100%);cursor:pointer;display:grid;place-items:center;color:#5a3b00;font-weight:600}
+.dish{position:absolute;font-size:2.3rem;animation:pop .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{from{transform:scale(0) rotate(-90deg)}}
+.arena{position:relative;width:100%;height:11rem}
+.fig{position:absolute;bottom:0;width:5.4rem;transition:transform .35s cubic-bezier(.3,1.5,.5,1);cursor:pointer;background:none;border:0;padding:0}
+.fig svg{width:100%;display:block;overflow:visible}
+.fig.g{left:0}.fig.b{right:0}
+.fig .gar{opacity:0;transition:opacity .6s}
+.fig.met .gar{opacity:1}
+.fig.hop svg{animation:hop .4s}
+@keyframes hop{50%{transform:translateY(-16px)}}
+.lift svg{animation:lifted 1.6s}
+@keyframes lifted{20%,80%{transform:translateY(-44px) rotate(-6deg)}}
+.stat{font-weight:600;color:var(--gold)}
+
+/* night scenes */
+.night-bg{background:var(--teal)}
+.venue{width:100%;max-width:340px;background:rgba(251,239,210,.08);border:1px solid rgba(232,163,23,.5);border-radius:22px;padding:1.4rem 1rem;margin-bottom:1.2rem}
+.venue address{font-style:normal;color:var(--soft);margin:.5rem 0 1rem;font-size:.98rem}
+.count{display:flex;gap:.5rem;justify-content:center;margin:.6rem 0 1.4rem}
+.count div{flex:1;max-width:4.6rem;background:rgba(251,239,210,.08);border:1px solid rgba(232,163,23,.4);border-radius:40px 40px 12px 12px;padding:.8rem .2rem .5rem}
+.count strong{display:block;font:600 1.7rem/1 Fraunces,serif;font-variant-numeric:tabular-nums}.count span{font-size:.8rem;color:var(--soft)}
+.note{font-size:.9rem;color:var(--soft);max-width:34ch;margin-top:1rem}
+.dots{display:flex;gap:.4rem;justify-content:center;margin-bottom:1rem}.dots i{width:2rem;height:5px;border-radius:3px;background:rgba(251,239,210,.25)}.dots i.on{background:var(--gold)}
+.pq{font:italic 400 1.9rem/1.2 Fraunces,serif;min-height:4.8em;display:flex;align-items:center;justify-content:center;margin:0 0 1rem}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;width:100%}
+.opt{color:var(--ink);font:600 1.1rem "Hind Vadodara",sans-serif;background:rgba(251,239,210,.07);border:2px solid rgba(251,239,210,.3);border-radius:20px;padding:1.1rem .4rem;display:flex;flex-direction:column;align-items:center;gap:.5rem;transition:transform .25s,background .25s}
+.opt .av{width:3.6rem;height:3.6rem;border-radius:50%;display:grid;place-items:center;font:italic 600 1.8rem Fraunces,serif;color:#2b1c00;background:var(--gold)}.opt.g .av{background:var(--rose)}
+.opt:disabled{opacity:.45}.opt.pick{opacity:1;background:rgba(232,163,23,.22);border-color:var(--gold);transform:scale(1.05)}
+.meter{display:flex;height:3rem;border-radius:999px;overflow:hidden;margin:1rem 0;font:600 1rem/3rem "Hind Vadodara",sans-serif;color:#2b1c00;width:100%}
+.meter span{transition:width 1.2s cubic-bezier(.2,.8,.2,1);overflow:hidden;white-space:nowrap}.meter .a{background:var(--gold)}.meter .b{background:var(--rose)}
+
+#chip,#snd{position:fixed;top:calc(.8rem + env(safe-area-inset-top,0px));z-index:90;background:rgba(5,14,15,.78);color:var(--ink);border:1.5px solid var(--gold);border-radius:999px;padding:.4rem .9rem;font:600 .9rem "Hind Vadodara",sans-serif;backdrop-filter:blur(6px)}
+#chip{left:.8rem;opacity:0;transition:opacity .4s}#chip.show{opacity:1}#snd{right:.8rem}[hidden]{display:none!important}
+#toast{position:fixed;left:50%;bottom:calc(1.2rem + env(safe-area-inset-bottom,0px));transform:translate(-50%,160%);background:var(--ink);color:#14302f;padding:.8rem 1.2rem;border-radius:14px;width:max-content;max-width:90vw;transition:transform .35s;z-index:120;text-align:center}
+#toast.show{transform:translate(-50%,0)}
+.petal{position:fixed;top:-30px;z-index:110;pointer-events:none;width:13px;height:19px;border-radius:70% 0 70% 0;animation:fall linear forwards}
+@keyframes fall{to{transform:translate3d(var(--dx),115vh,0) rotate(var(--rot))}}
+.spark{position:fixed;width:7px;height:7px;border-radius:50%;pointer-events:none;z-index:110;animation:sp .8s ease-out forwards}
+@keyframes sp{to{transform:translate(var(--x),var(--y)) scale(0);opacity:0}}
+footer{padding:3rem 1.4rem calc(4rem + env(safe-area-inset-bottom,0px));text-align:center;color:var(--soft)}
+@media(prefers-reduced-motion:reduce){.hero::before,body.opened .hero h1,.cue,#openBtn{animation:none}.petal,.spark{display:none}.scene>*{transition:none;opacity:1;transform:none}html{scroll-snap-type:none}}
+</style>
+</head>
+<body class="locked">
+<div id="gate">
+  <div class="door l"></div><div class="door r"></div>
+  <div class="core">
+    <div class="om" aria-hidden="true">ॐ</div><p class="sh">॥ શ્રી ગણેશાય નમઃ ॥</p>
+    <h1>Yukta<br>&amp; Devanshu</h1>
+    <p>Two families invite you.<br>Turn your sound on.</p>
+    <button id="openBtn" type="button">Open the doors</button>
+  </div>
+</div>
+<div id="chip" aria-live="polite"></div>
+<button id="snd" type="button" aria-pressed="true" hidden>♪ Music on</button>
+
+<div class="app">
+<section class="scene hero">
+  <button class="om" id="omBtn" type="button" aria-label="Ring the temple bell">ॐ</button><p class="shloka">वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ ।<br>निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा ॥</p><p class="sh">॥ શુભ વિવાહ ॥</p>
+  <h1>Yukta <span class="amp">weds</span> Devanshu</h1>
+  <div class="date">2 February 2027 · Tuesday</div>
+  <div class="cue">Swipe up. The evening is a story ↑</div>
+</section>
+
+<section class="scene">
+  <p class="sh">With the blessings of Lord Ganesh</p>
+  <p class="d" style="max-width:none;white-space:nowrap;font-size:clamp(.78rem,3.7vw,1rem)">we joyfully invite you to the wedding of</p>
+  <div class="fam">
+    <div><h3>Yukta Thaker</h3><p>Daughter of<br><b>Bhargav</b> &amp; <b>Rachana Thaker</b></p></div>
+    <div><h3>Devanshu Dave</h3><p>Son of<br><b>Bharat</b> &amp; <b>Preeti Dave</b></p></div>
+  </div>
+</section>
+
+<div id="story">
+  <div class="sky"><div class="stars"></div><i id="orb"></i></div>
+
+  <section class="scene" data-chip="5:00 PM · Jaanaiya" data-bg="#c9552b" data-orb="22%,#ffd36b">
+    <div class="time">5:00 PM</div>
+    <h2>Jaanaiya arrives</h2>
+    <p class="d">The groom’s family and friends arrive with dhol, dance and Devanshu on his horse.</p>
+    <div class="stage">
+      <div class="road"><span class="horse" id="horse">🐎</span></div>
+      <button class="big" id="dhol" type="button" aria-label="Play the dhol">🥁</button>
+      <div class="hint" id="dholHint">Tap the dhol to call the baraat</div>
+    </div>
+  </section>
+
+  <section class="scene" data-chip="7:30 PM · Dinner" data-bg="#7b2d5a" data-orb="62%,#ffb066">
+    <div class="time">7:30 PM</div>
+    <h2>Dinner begins</h2>
+    <p class="d">Gujarati hospitality means nobody leaves hungry.</p>
+    <div class="stage">
+      <div class="plate" id="plate" role="button" tabindex="0" aria-label="Fill the thali"><span id="plateT">Tap to serve</span></div>
+      <div class="hint" id="plateHint">Fill the thali</div>
+    </div>
+  </section>
+
+  <section class="scene" data-chip="8:00 PM · Hasta Melap" data-bg="#241a52" data-orb="50%,#fdf3d0" data-night="1">
+    <div class="time">8:00 PM</div>
+    <h2>Hasta Melap and Jaimala</h2>
+    <p class="d">Tap Devanshu or Yukta to step forward for the garland. Beware: friends love to lift!</p>
+    <div class="stage">
+      <div class="arena" id="arena">
+        <button class="fig g" id="fg" type="button" aria-label="Move Devanshu"><svg viewBox="0 0 80 150"><rect x="28" y="108" width="24" height="42" fill="#fbefd2"/><path d="M18 112L23 62Q40 54 57 62L62 112Z" fill="#e8a317"/><circle cx="40" cy="80" r="2.2" fill="#7a4a00"/><circle cx="40" cy="92" r="2.2" fill="#7a4a00"/><circle cx="40" cy="42" r="14" fill="#e0a070"/><path d="M24 38Q40 4 56 38Q40 29 24 38Z" fill="#c8385a"/><path d="M40 12Q46 2 52 6" stroke="#e8a317" stroke-width="3" fill="none"/><ellipse class="gar" cx="40" cy="62" rx="19" ry="8" fill="none" stroke="#f07a96" stroke-width="6" stroke-dasharray="4 3"/></svg></button>
+        <button class="fig b" id="fb" type="button" aria-label="Move Yukta"><svg viewBox="0 0 80 150"><path d="M40 70L12 150H68Z" fill="#c8385a"/><path d="M12 150H68" stroke="#e8a317" stroke-width="5"/><path d="M26 74Q40 62 54 74L50 100H30Z" fill="#a31f40"/><circle cx="40" cy="42" r="14" fill="#e0a070"/><path d="M23 46Q40 6 57 46L60 84Q40 64 20 84Z" fill="#a31f40" opacity=".92"/><circle cx="40" cy="30" r="2.6" fill="#e8a317"/><ellipse class="gar" cx="40" cy="64" rx="19" ry="8" fill="none" stroke="#e8a317" stroke-width="6" stroke-dasharray="4 3"/></svg></button>
+      </div>
+      <div class="hint" id="garHint">Tap a figure to move them</div>
+    </div>
+  </section>
+
+  <section class="scene" data-chip="10:30 PM · Kanya Vidai" data-bg="#0a1230" data-orb="80%,#c9d3ee" data-night="1">
+    <div class="time">10:30 PM</div>
+    <h2>Kanya Vidai</h2>
+    <p class="d">A daughter leaves with blessings. Yukta throws rice over her shoulder to wish her home lasting abundance.</p>
+    <div class="stage">
+      <button class="big" id="rice" type="button" aria-label="Throw rice">🌾</button>
+      <div class="hint" id="riceHint">Tap to shower her with blessings</div>
+    </div>
+  </section>
+</div>
+
+<section class="scene">
+  <p class="sh">The celebration</p>
+  <div class="venue">
+    <h2 style="font-size:1.6rem;margin:0">2 Feb 2027, 5 PM onwards</h2>
+    <address>Narayan Vidhyalaya Road, Gurukul Cross Road, Dabhoi - Waghodia Ring Rd, Vadodara, Gujarat 390025<br>Plus code 76PV+Q84</address>
+    <a class="btn main" style="width:100%" href="https://share.google/3JXE4JKGMP2gv3CYr" target="_blank" rel="noopener">Open in Google Maps</a>
+  </div>
+  <div class="count" role="timer"><div><strong id="d">--</strong><span>days</span></div><div><strong id="h">--</strong><span>hours</span></div><div><strong id="m">--</strong><span>min</span></div><div><strong id="s">--</strong><span>sec</span></div></div>
+  <div class="btns">
+    <button class="btn main" id="icsBtn" type="button">Add to calendar, 48-hour reminder</button>
+    <a class="btn" id="gEvent" href="#" target="_blank" rel="noopener">Add to Google Calendar</a>
+    <a class="btn" id="gRemind" href="#" target="_blank" rel="noopener">Google reminder for 31 Jan</a>
+  </div>
+  <p class="note">The calendar file alerts you on 31 Jan at 5 PM IST. Google links cannot carry alerts, so the last button adds a reminder event.</p>
+</section>
+
+<section class="scene">
+  <h2>Who’s more likely to…?</h2>
+  <div id="pollBox" style="width:100%"></div>
+</section>
+
+<footer>
+  <p class="sh">॥ આપની રાહ જોઈશું ॥</p>
+  <p>With love, the Thaker and Dave families</p>
+</footer>
+</div>
+<div id="toast" role="status"></div>
+
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var toastEl=$('toast'),tt;
+function toast(t){toastEl.textContent=t;toastEl.classList.add('show');clearTimeout(tt);tt=setTimeout(function(){toastEl.classList.remove('show')},4200)}
+var GC=['#e8a317','#f4b92e','#c8385a','#f07a96','#ff8a3d'],RC=['#fff8e8','#f4e4b8','#e8d3a0'];
+function petals(n,cols){if(RM)return;cols=cols||GC;for(var i=0;i<n;i++){(function(){var p=document.createElement('i');p.className='petal';p.style.left=Math.random()*100+'vw';p.style.background=cols[Math.floor(Math.random()*cols.length)];var d=3+Math.random()*3;p.style.animationDuration=d+'s';p.style.animationDelay=Math.random()+'s';p.style.setProperty('--dx',(Math.random()*160-80)+'px');p.style.setProperty('--rot',(Math.random()*900-450)+'deg');document.body.appendChild(p);setTimeout(function(){p.remove()},(d+1.2)*1000)})()}}
+document.addEventListener('pointerdown',function(e){if(RM)return;for(var i=0;i<8;i++){var s=document.createElement('i'),a=i/8*6.283+Math.random()*.5,d=26+Math.random()*34;s.className='spark';s.style.left=e.clientX-3+'px';s.style.top=e.clientY-3+'px';s.style.setProperty('--x',Math.cos(a)*d+'px');s.style.setProperty('--y',Math.sin(a)*d+'px');s.style.background=i%2?'#f07a96':'#e8a317';document.body.appendChild(s);setTimeout(function(x){x.remove()},850,s)}});
+
+/* Music: shehnai melody in Raag Bhoopali, tanpura drone, dholak keherwa */
+var music=(function(){
+var ac,master,delay,on=false,timer,step=0,next=0,cnum=0,t0=0,played=false,beat=.4,sa=233.08,SC=[0,2,4,7,9];
+var P=[[[4,1],[3,1],[2,1],[1,1],[2,2],[0,2]],[[0,1],[1,1],[2,1],[3,1],[4,2],[3,1],[2,1]],[[5,1],[4,1],[3,1],[4,1],[2,1],[1,1],[2,2]],[[2,1],[3,1],[4,1],[5,1],[6,2],[5,1],[4,1]],[[4,2],[3,1],[2,1],[1,1],[0,3]]];
+function fr(d){return sa*Math.pow(2,(SC[d%5]+12*Math.floor(d/5))/12)}
+function shehnai(f,t,dur,v){var a=ac.createOscillator(),b=ac.createOscillator(),bg=ac.createGain(),l=ac.createBiquadFilter(),pk=ac.createBiquadFilter(),g=ac.createGain(),lf=ac.createOscillator(),lg=ac.createGain();
+a.type='sawtooth';b.type='square';a.frequency.value=f;b.frequency.value=f*1.004;bg.gain.value=.4;l.type='lowpass';l.frequency.value=2600;pk.type='peaking';pk.frequency.value=1300;pk.gain.value=9;pk.Q.value=1.5;
+lf.frequency.value=5.6;lg.gain.value=f*.011;lf.connect(lg);lg.connect(a.frequency);lg.connect(b.frequency);
+g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.07);g.gain.setValueAtTime(v,t+dur-.05);g.gain.exponentialRampToValueAtTime(.0008,t+dur+.18);
+a.connect(l);b.connect(bg);bg.connect(l);l.connect(pk);pk.connect(g);g.connect(master);g.connect(delay);[a,b,lf].forEach(function(o){o.start(t);o.stop(t+dur+.25)})}
+function tanp(f,t){var a=ac.createOscillator(),b=ac.createOscillator(),g=ac.createGain();a.type='triangle';b.type='sine';a.frequency.value=f;b.frequency.value=f*2;g.gain.setValueAtTime(.001,t);g.gain.linearRampToValueAtTime(.12,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+2.2);a.connect(g);b.connect(g);g.connect(master);a.start(t);b.start(t);a.stop(t+2.3);b.stop(t+2.3)}
+function kick(t,v){var o=ac.createOscillator(),g=ac.createGain();o.frequency.setValueAtTime(140,t);o.frequency.exponentialRampToValueAtTime(52,t+.15);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+.3);o.connect(g);g.connect(master);o.start(t);o.stop(t+.32)}
+function tick(t,v,f){var o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*.62,t+.08);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+.12);o.connect(g);g.connect(master);o.start(t);o.stop(t+.14)}
+function shankh(t){var a=ac.createOscillator(),b=ac.createOscillator(),l=ac.createBiquadFilter(),g=ac.createGain();a.type=b.type='sawtooth';a.frequency.setValueAtTime(190,t);a.frequency.linearRampToValueAtTime(205,t+2.2);b.frequency.setValueAtTime(285,t);b.frequency.linearRampToValueAtTime(308,t+2.2);l.type='lowpass';l.frequency.value=1000;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.2,t+.9);g.gain.setValueAtTime(.2,t+2);g.gain.exponentialRampToValueAtTime(.001,t+3.2);a.connect(l);b.connect(l);l.connect(g);g.connect(master);g.connect(delay);[a,b].forEach(function(o){o.start(t);o.stop(t+3.3)})}
+function bell(t,v){[1,2.76,5.4,8.93].forEach(function(r,i){var o=ac.createOscillator(),g=ac.createGain();o.frequency.value=720*r;g.gain.setValueAtTime(v/(i+1),t);g.gain.exponentialRampToValueAtTime(.0005,t+3-i*.6);o.connect(g);g.connect(master);g.connect(delay);o.start(t);o.stop(t+3.1)})}
+function intro(){shankh(t0+.2);bell(t0+3.6,.07);bell(t0+4.5,.05);bell(t0+5.3,.06);[[0,3],[2,2.4],[4,3.2]].forEach(function(n,i){shehnai(fr(n[0]),t0+[2.4,5.6,8][i],n[1],.075)})}
+function sched(){while(next<ac.currentTime+.5){var s=step%8;
+if(s===0&&next>t0+10.5){cnum++;var ph=cnum%4===0?P[4]:P[Math.floor(Math.random()*4)],t=next;ph.forEach(function(n){shehnai(fr(n[0]),t,n[1]*beat,.085);t+=n[1]*beat})}
+if(next>t0+12){if(s===0||s===4)kick(next,s?.4:.6);if(s===2||s===5||s===7)tick(next,.2,560);if(s===1||s===3||s===6)tick(next,.07,420);if(s%2===1)tick(next,.03,3200)}
+if(s===0){tanp(sa*.75,next);if(cnum%2===0)bell(next,.04)}if(s===2||s===4)tanp(sa,next);if(s===6)tanp(sa/2,next);
+next+=beat;step++}}
+function init(){var C=window.AudioContext||window.webkitAudioContext;ac=new C();master=ac.createGain();master.gain.value=0;master.connect(ac.destination);delay=ac.createDelay();delay.delayTime.value=beat*.75;var fb=ac.createGain();fb.gain.value=.3;delay.connect(fb);fb.connect(delay);delay.connect(master)}
+return{start:function(){try{if(!ac)init();ac.resume();on=true;next=ac.currentTime+.1;if(!played){played=true;t0=ac.currentTime;intro()}else t0=-99;master.gain.cancelScheduledValues(ac.currentTime);master.gain.linearRampToValueAtTime(.6,ac.currentTime+2);clearInterval(timer);timer=setInterval(sched,120)}catch(e){on=false}return on},
+stop:function(){on=false;clearInterval(timer);if(ac){master.gain.cancelScheduledValues(ac.currentTime);master.gain.setTargetAtTime(0,ac.currentTime,.25)}},
+isOn:function(){return on},bell:function(){if(ac&&on)bell(ac.currentTime,.12)},
+hit:function(){if(ac&&on){kick(ac.currentTime,.7);tick(ac.currentTime+.01,.3,650)}},
+ding:function(n){if(ac&&on)shehnai(fr(n||5),ac.currentTime,.35,.1)}}})();
+var snd=$('snd');function sl(on){snd.textContent=on?'♪ Music on':'♪ Music off';snd.setAttribute('aria-pressed',on)}
+snd.addEventListener('click',function(){var o=music.isOn();if(o&&window.speechSynthesis)speechSynthesis.cancel();sl(o?(music.stop(),false):music.start())});
+function chant(){try{var ss=window.speechSynthesis;if(!ss)return;var n=0;(function say(){if(n++>2||!music.isOn())return;var u=new SpeechSynthesisUtterance('ॐ गं गणपतये नमः');u.lang='hi-IN';u.rate=.6;u.pitch=.7;u.volume=.9;u.onend=say;ss.speak(u)})()}catch(e){}}
+$('openBtn').addEventListener('click',function(){$('gate').classList.add('open');document.body.classList.add('opened');petals(50);sl(music.start());setTimeout(chant,4000);snd.hidden=false;
+setTimeout(function(){document.body.classList.remove('locked');$('gate').style.display='none'},1700)});
+
+/* Story: background, sun/moon and clock follow the scenes */
+var story=$('story'),orb=$('orb'),chip=$('chip');
+var io=new IntersectionObserver(function(es){es.forEach(function(e){var s=e.target;if(!e.isIntersecting)return;s.classList.add('on');
+if(s.dataset.chip){chip.textContent=s.dataset.chip;chip.classList.add('show');story.style.backgroundColor=s.dataset.bg;var o=s.dataset.orb.split(',');orb.style.top=o[0];orb.style.background=o[1];orb.style.boxShadow='0 0 70px 24px '+o[1]+'88';story.classList.toggle('night',!!s.dataset.night)}})},{threshold:.55});
+document.querySelectorAll('.scene').forEach(function(s){io.observe(s)});
+new IntersectionObserver(function(es){if(!es[0].isIntersecting)chip.classList.remove('show')},{threshold:.02}).observe(story);
+
+$('omBtn').addEventListener('click',function(){music.bell();petals(16)});
+/* Jaanaiya: dhol */
+var dn=0;$('dhol').addEventListener('click',function(){music.hit();dn++;var h=$('horse');h.classList.remove('go');void h.offsetWidth;h.classList.add('go');
+$('dholHint').textContent=dn<8?'Dhol beats: '+dn+' of 8':'The baraat has arrived! Time to dance 🎉';if(dn===8)petals(60)});
+
+/* Dinner: thali */
+var D=['🍛','🫓','🥗','🥘','🍚','🍮','🥭','🧆'],dc=0,pl=$('plate');
+function serve(){if(dc>=D.length){toast('Seconds? Always. See you at the dinner table!');return}var e=document.createElement('span');e.className='dish';e.textContent=D[dc];var a=dc/D.length*6.283-1.57;e.style.left='calc(50% + '+Math.cos(a)*4.6+'rem - 1.15rem)';e.style.top='calc(50% + '+Math.sin(a)*4.6+'rem - 1.4rem)';pl.appendChild(e);dc++;music.ding(dc);
+$('plateT').textContent=dc+'/8';$('plateHint').textContent=dc===D.length?'A full Gujarati thali. Come hungry!':'Keep serving…';if(dc===D.length){petals(30)}}
+pl.addEventListener('click',serve);pl.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();serve()}});
+
+/* Jaimala game */
+var gx=0,bx=0,taps=0,done=false,fg=$('fg'),fb=$('fb'),GAP=0;
+function gap(){return $('arena').clientWidth-2*fg.clientWidth-8}
+function draw(){fg.style.transform='translateX('+gx+'px)';fb.style.transform='translateX('+(-bx)+'px)'}
+function lift(who){var f=who==='g'?fg:fb;f.classList.add('lift');setTimeout(function(){f.classList.remove('lift')},1600)}
+function go(w){if(done)return;taps++;var f=w==='g'?fg:fb,step=gap()/6;
+f.classList.remove('hop');void f.offsetWidth;f.classList.add('hop');music.ding(3+taps%3);
+if(w==='g')gx+=step;else bx+=step;
+var other=w==='g'?'Yukta':'Devanshu';
+if(Math.random()<.35){if(w==='g')bx=Math.max(0,bx-step*1.4);else gx=Math.max(0,gx-step*1.4);lift(w==='g'?'b':'g');$('garHint').textContent='Friends lifted '+other+' away! 😄'}else $('garHint').textContent='So close…';
+draw();
+if(gx+bx>=gap()-2){done=true;fg.classList.add('met');fb.classList.add('met');music.hit();petals(90);$('garHint').innerHTML='<span class="stat">Jaimala done in '+taps+' taps! 💐</span><br><button class="btn" id="redo" type="button" style="margin-top:.6rem">Play again</button>';
+$('redo').addEventListener('click',function(){gx=bx=taps=0;done=false;fg.classList.remove('met');fb.classList.remove('met');draw();$('garHint').textContent='Tap a figure to move them'})}}
+fg.addEventListener('click',function(){go('g')});fb.addEventListener('click',function(){go('b')});
+
+/* Vidai: rice */
+var rn=0;$('rice').addEventListener('click',function(){rn++;petals(18,RC);music.ding(2);$('riceHint').textContent=rn<7?'Blessings thrown: '+rn:'Yukta leaves with a full heart and a bigger family. 💛';if(rn===7)petals(70,RC)});
+
+/* Countdown */
+var START=Date.UTC(2027,1,2,11,30,0),END=START+4*36e5,REM=START-48*36e5;
+function tk(){var df=START-Date.now();if(df<=0){['d','h','m','s'].forEach(function(k){$(k).textContent='0'});return}var s=Math.floor(df/1000);$('d').textContent=Math.floor(s/86400);$('h').textContent=Math.floor(s%86400/3600);$('m').textContent=Math.floor(s%3600/60);$('s').textContent=s%60}
+tk();setInterval(tk,1000);
+function f(t){return new Date(t).toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'')}
+var LOC='Narayan Vidhyalaya Road, Gurukul Cross Road, Dabhoi - Waghodia Ring Rd, Vadodara, Gujarat 390025',MAP='https://share.google/3JXE4JKGMP2gv3CYr';
+function gcal(t,a,b,d){return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(t)+'&dates='+f(a)+'/'+f(b)+'&details='+encodeURIComponent(d)+'&location='+encodeURIComponent(LOC)}
+$('gEvent').href=gcal('Wedding of Yukta & Devanshu',START,END,'Map: '+MAP);
+$('gRemind').href=gcal('Reminder: Yukta & Devanshu wedding in 2 days',REM,REM+18e5,'Wedding on 2 Feb 2027 at 5 PM. Map: '+MAP);
+$('icsBtn').addEventListener('click',async function(){
+var ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Yukta Devanshu Wedding//EN','BEGIN:VEVENT','UID:yukta-devanshu-20270202@invitation','DTSTAMP:'+f(Date.now()),'DTSTART:'+f(START),'DTEND:'+f(END),'SUMMARY:Wedding of Yukta Thaker & Devanshu Dave','LOCATION:'+LOC.replace(/,/g,'\\,'),'DESCRIPTION:5 PM onwards. Map: '+MAP,'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:Yukta & Devanshu wedding is in 48 hours','TRIGGER:-PT48H','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
+try{var dl=window.claude&&await window.claude.use('downloads');if(!dl){toast('Saving files is not available here. Use the Google buttons.');return}
+await dl.save({filename:'Yukta-Devanshu-Wedding.ics',data:new Blob([ics],{type:'text/calendar'})});toast('Saved. Open it to add the event with a 48-hour alert.')}
+catch(e){toast(e&&e.code==='declined'?'Not saved. Tap again when ready.':'Could not save. Use the Google buttons.')}});
+
+/* Poll */
+var Q=['cry first at the vidaai?','take longer to get ready?','win the first argument?','steal the show on the dance floor?','finish the last piece of dhokla?'],qi=0,sc=[0,0],box=$('pollBox');
+function ask(){box.innerHTML='<div class="dots">'+Q.map(function(_,i){return '<i'+(i<=qi?' class="on"':'')+'></i>'}).join('')+'</div><p class="pq">Who is more likely to '+Q[qi]+'</p><div class="opts"><button class="opt" data-w="0" type="button"><span class="av">Y</span>Yukta</button><button class="opt g" data-w="1" type="button"><span class="av">D</span>Devanshu</button></div>';
+box.querySelectorAll('.opt').forEach(function(b){b.addEventListener('click',function(){sc[+b.dataset.w]++;petals(8);box.querySelectorAll('.opt').forEach(function(x){x.disabled=true});b.classList.add('pick');setTimeout(function(){++qi<Q.length?ask():fin()},700)})})}
+function fin(){var y=sc[0],d=sc[1],py=Math.round(y/Q.length*100);box.innerHTML='<h3 style="font:italic 2rem Fraunces,serif">'+(y>d?'Yukta is in charge':d>y?'Devanshu is in charge':'Perfectly balanced')+'</h3><div class="meter"><span class="a" style="width:50%">Yukta '+y+'</span><span class="b" style="width:50%">Devanshu '+d+'</span></div><p>'+(y>d?'Devanshu should practise “Yes, dear” now.':d>y?'Yukta can already hear the “I told you so”.':'They will argue, laugh and share the dhokla.')+'</p><button class="btn" id="again" type="button">Play again</button>';
+var a=box.querySelector('.a'),b=box.querySelector('.b');setTimeout(function(){a.style.width=Math.max(py,15)+'%';b.style.width=Math.max(100-py,15)+'%'},60);petals(70);$('again').addEventListener('click',function(){qi=0;sc=[0,0];ask()})}
+ask();
+})();
+</script>
+</body>
+</html>
